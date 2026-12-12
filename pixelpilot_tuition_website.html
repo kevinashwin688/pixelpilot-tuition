@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b72">
+<title>BrightPath Tuition Centre | Learn with Confidence</title>
+<meta name="description" content="A sample mobile-friendly tuition centre website built by PixelPilot AI.">
+<style>
+:root{--navy:#123b72;--blue:#2463eb;--sky:#eaf2ff;--ink:#17243a;--muted:#65748b;--white:#fff;--line:#e5ebf4;--green:#16865b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7f9fd;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--navy);font-size:18px;letter-spacing:-.4px}.brand span{color:var(--blue)}
+nav{display:flex;gap:20px;font-size:14px;color:#40516b}nav a:hover{color:var(--blue)}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font-size:18px}
+.hero{background:linear-gradient(120deg,#123b72,#2463eb);color:#fff;padding:66px 0 58px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#cfe0ff}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:14px 0}
+.hero p{max-width:570px;color:#e1eaff;font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-block;padding:13px 19px;border-radius:11px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn-light{background:#fff;color:var(--navy)}.btn-outline{border:1px solid #b8d0ff;color:#fff}
+.hero-card{background:#fff;color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 20px 50px #08295855}
+.hero-card .big{font-size:42px;font-weight:800;color:var(--blue);line-height:1}
+.hero-card small{color:var(--muted)}.statrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:14px;font-size:13px}
+section{padding:58px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 30px}
+.kicker{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:12px}
+h2{font-size:clamp(27px,4vw,36px);margin:8px 0 10px;letter-spacing:-.8px}
+.section-head p,.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 5px 18px #19345a08}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--sky);font-size:21px}
+.card h3{margin:13px 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.about{background:#fff}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.points{display:grid;gap:12px;margin-top:20px}.point{display:flex;gap:10px;align-items:flex-start}.check{color:var(--green);font-weight:900}
+.subjects{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{background:var(--sky);color:var(--navy);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:15px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf2ff;color:var(--navy)}tr:last-child td{border-bottom:0}
+.admission{background:#eef4ff}.admission-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+form{background:#fff;padding:23px;border-radius:18px;border:1px solid var(--line)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6deea;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #a9c6ff;border-color:var(--blue)}
+.submit{background:var(--blue);color:#fff;width:100%;margin-top:16px}
+#form-message{font-size:13px;color:var(--green);min-height:20px}
+.contact-box{background:var(--navy);color:#fff;padding:25px;border-radius:18px}
+.contact-box p{color:#d7e5ff}.contact-line{padding:10px 0;border-bottom:1px solid #ffffff26}
+footer{background:#0c2548;color:#d7e5ff;padding:25px 0;font-size:13px}
+.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer strong{color:white}
+@media(max-width:700px){
+ .nav{height:62px}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;padding:16px 4%;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}
+ nav.open{display:flex}.menu{display:block}
+ .hero{padding:48px 0}.hero-grid,.about-grid,.admission-grid{grid-template-columns:1fr}
+ .hero-card{max-width:420px}.cards{grid-template-columns:1fr}
+ section{padding:45px 0}th,td{padding:10px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home">BrightPath <span>Tuition</span></a>
+  <button class="menu" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="navigation">
+   <a href="#about">About</a><a href="#courses">Courses</a><a href="#timetable">Timetable</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">A sample learning centre website</div>
+   <h1>Build strong basics.<br>Learn with confidence.</h1>
+   <p>Friendly, focused tuition support for students from Classes 6 to 10. Learn at your pace and grow one lesson at a time.</p>
+   <div class="actions"><a class="btn btn-light" href="#admissions">Enquire about classes</a><a class="btn btn-outline" href="#courses">Explore courses</a></div>
+  </div>
+  <div class="hero-card">
+   <div class="kicker">Your learning journey</div>
+   <div class="big">Learn.</div><div class="big">Practise.</div><div class="big">Progress.</div>
+   <p class="muted">Clear explanations, regular practice and supportive guidance.</p>
+   <div class="statrow"><strong>Classes 6–10</strong><span>School support</span></div>
+   <div class="statrow"><strong>Small batches</strong><span>Focused learning</span></div>
+  </div>
+ </div>
+</section>
+<section id="courses">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">What we teach</div><h2>Learning support for every step</h2><p>Choose a class level and get support with school subjects, homework and revision.</p></div>
+  <div class="cards">
+   <article class="card"><div class="icon">📘</div><h3>Classes 6–8</h3><p>Build strong foundations, understand concepts and develop consistent study habits.</p></article>
+   <article class="card"><div class="icon">📗</div><h3>Class 9</h3><p>Strengthen subject knowledge with guided practice, chapter revision and doubt clearing.</p></article>
+   <article class="card"><div class="icon">🎓</div><h3>Class 10</h3><p>Focused board-exam preparation, model questions, revision plans and practice tests.</p></article>
+  </div>
+ </div>
+</section>
+<section class="about" id="about">
+ <div class="wrap about-grid">
+  <div><div class="kicker">About BrightPath</div><h2>A supportive place to understand and improve</h2><p class="muted">Our sample centre is designed around clear teaching, regular practice and a positive learning environment. Students are encouraged to ask questions and learn without fear.</p>
+   <div class="points"><div class="point"><span class="check">✓</span><span>Simple explanations of difficult topics</span></div><div class="point"><span class="check">✓</span><span>Practice worksheets and revision support</span></div><div class="point"><span class="check">✓</span><span>Regular progress conversations with families</span></div></div>
+  </div>
+  <div class="card"><div class="icon">✏️</div><h3>Subjects covered</h3><p>Subject availability can be customised for each centre.</p><div class="subjects"><span class="chip">Mathematics</span><span class="chip">Science</span><span class="chip">English</span><span class="chip">Social Science</span><span class="chip">Tamil</span></div></div>
+ </div>
+</section>
+<section id="timetable">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Plan your week</div><h2>Sample class timetable</h2><p>Replace these sample timings with the centre's actual schedule.</p></div>
+  <table><thead><tr><th>Day</th><th>Classes 6–8</th><th>Classes 9–10</th></tr></thead><tbody>
+   <tr><td>Monday</td><td>4:30–5:30 PM</td><td>5:45–7:00 PM</td></tr>
+   <tr><td>Tuesday</td><td>4:30–5:30 PM</td><td>5:45–7:00 PM</td></tr>
+   <tr><td>Wednesday</td><td>Practice & doubts</td><td>Practice & doubts</td></tr>
+   <tr><td>Thursday</td><td>4:30–5:30 PM</td><td>5:45–7:00 PM</td></tr>
+   <tr><td>Friday</td><td>Revision</td><td>Test preparation</td></tr>
+  </tbody></table>
+ </div>
+</section>
+<section class="admission" id="admissions">
+ <div class="wrap admission-grid">
+  <div><div class="kicker">Admissions open</div><h2>Take the first step</h2><p class="muted">Interested in joining? Send an enquiry and the centre can get back to you with course details and available timings.</p><div class="points"><div class="point"><span class="check">✓</span><span>Ask about class availability</span></div><div class="point"><span class="check">✓</span><span>Find the right subject support</span></div><div class="point"><span class="check">✓</span><span>Discuss batch timings</span></div></div></div>
+  <form id="enquiryForm">
+   <h3 style="margin:0 0 5px">Student enquiry</h3><p class="muted" style="font-size:13px;margin-top:0">Demo form — it does not send or store personal information.</p>
+   <label for="studentName">Parent / student name</label><input id="studentName" name="studentName" placeholder="Enter name" required>
+   <label for="classLevel">Class</label><select id="classLevel" name="classLevel" required><option value="">Select class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+   <label for="subject">Subject of interest</label><select id="subject" name="subject"><option>All subjects</option><option>Mathematics</option><option>Science</option><option>English</option><option>Social Science</option><option>Tamil</option></select>
+   <label for="phone">Contact number (demo only)</label><input id="phone" name="phone" inputmode="tel" placeholder="Enter phone number">
+   <button class="btn submit" type="submit">Submit demo enquiry</button><div id="form-message" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Get in touch</div><h2>We'd be happy to help</h2><p>These are sample contact details. Replace them before publishing for a real centre.</p></div>
+  <div class="contact-box">
+   <h3 style="margin-top:0">BrightPath Tuition Centre</h3>
+   <div class="contact-line">📍 Address: Add tuition centre address here</div>
+   <div class="contact-line">📞 Phone: Add centre phone number here</div>
+   <div class="contact-line">✉️ Email: Add centre email here</div>
+   <p style="font-size:13px;margin-bottom:0">Contact details shown are placeholders for this portfolio demonstration.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> BrightPath Tuition Centre · Demo website</span><span>Designed by <strong>PixelPilot AI</strong></span></div></footer>
+<script>
+const menuButton=document.getElementById('menuButton');
+const navigation=document.getElementById('navigation');
+menuButton.addEventListener('click',()=>{const open=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('enquiryForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const name=document.getElementById('studentName').value.trim();
+ document.getElementById('form-message').textContent=`Thanks, ${name}! This is a demo form; no enquiry has been sent. Connect a real form service before using it with customers.`;
+ event.target.reset();
+});
+</script>
+</body>
+</html>
